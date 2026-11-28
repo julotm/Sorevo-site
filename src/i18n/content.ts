@@ -46,7 +46,7 @@ fr: {
  footer: { privacy: 'Confidentialité', legal: 'Mentions légales', tag: "Tout le monde demande à l'IA. Soyez dans la réponse.", rights: 'Tous droits réservés.', nav: 'Navigation', lang: 'Langues' },
  guidesPage: { h1: 'Guides', d: "Des explications simples, sans jargon, pour comprendre la visibilité dans les IA.", read: 'Lire', updated: 'Mis à jour le', by: 'Par Jules Tommy Martin', back: 'Tous les guides' },
  about: { title: 'À propos · Sorevo', h1: 'À propos', lead: "Sorevo aide les entreprises à être comprises, et citées, par les assistants IA.", blocks: [
-  { t: 'Qui', d: "Sorevo est lancé par Jules Tommy Martin, étudiant en gestion à Esade (Barcelone), français, qui travaille en français, anglais et espagnol." },
+  { t: 'Qui', d: "Sorevo est lancé par Jules Tommy Martin, étudiant en gestion à Esade (Barcelone), français, qui travaille en français, anglais et espagnol. Sorevo (sorevo.eu) est un service de visibilité dans les IA pour PME, basé à Barcelone. Aucun lien avec SOREVO Environnement, entreprise de recyclage." },
   { t: 'Pourquoi', d: "Quand un client demande à une IA qui choisir, la réponse dépend de ce que l'IA a pu comprendre de votre entreprise. Beaucoup de PME n'ont jamais vérifié ce que ces outils disent d'elles." },
   { t: 'Comment nous travaillons', d: "Nous mesurons d'abord, nous agissons ensuite, nous mesurons à nouveau. Nous écrivons ce qui est inclus et ce qui ne l'est pas. Nous ne fabriquons ni faux avis ni faux messages." },
   { t: 'Où nous en sommes', d: "Sorevo démarre. Nous n'avons pas encore de cas client publié : c'est l'objet du programme pilote." } ] },
@@ -147,7 +147,7 @@ en: {
  footer: { privacy: 'Privacy', legal: 'Legal notice', tag: 'Everyone asks AI. Be in the answer.', rights: 'All rights reserved.', nav: 'Navigation', lang: 'Languages' },
  guidesPage: { h1: 'Guides', d: 'Plain explanations, no jargon, to understand AI visibility.', read: 'Read', updated: 'Updated', by: 'By Jules Tommy Martin', back: 'All guides' },
  about: { title: 'About · Sorevo', h1: 'About', lead: 'Sorevo helps businesses get understood, and cited, by AI assistants.', blocks: [
-  { t: 'Who', d: 'Sorevo is started by Jules Tommy Martin, a French business student at Esade (Barcelona), working in French, English and Spanish.' },
+  { t: 'Who', d: 'Sorevo is started by Jules Tommy Martin, a French business student at Esade (Barcelona), working in French, English and Spanish. Sorevo (sorevo.eu) is an AI visibility service for small businesses, based in Barcelona. Not related to SOREVO Environnement, a recycling company.' },
   { t: 'Why', d: 'When a customer asks an AI who to pick, the answer depends on what the AI could understand about your business. Many SMEs have never checked what these tools say about them.' },
   { t: 'How we work', d: 'We measure first, act second, measure again. We write down what is included and what is not. We do not manufacture fake reviews or fake messages.' },
   { t: 'Where we are', d: 'Sorevo is just starting. We have no published client case yet: that is the purpose of the pilot programme.' } ] },
@@ -248,7 +248,7 @@ es: {
  footer: { privacy: 'Privacidad', legal: 'Aviso legal', tag: 'Todo el mundo pregunta a la IA. Esté en la respuesta.', rights: 'Todos los derechos reservados.', nav: 'Navegación', lang: 'Idiomas' },
  guidesPage: { h1: 'Guías', d: 'Explicaciones sencillas, sin jerga, para entender la visibilidad en las IA.', read: 'Leer', updated: 'Actualizado el', by: 'Por Jules Tommy Martin', back: 'Todas las guías' },
  about: { title: 'Nosotros · Sorevo', h1: 'Nosotros', lead: 'Sorevo ayuda a las empresas a ser entendidas, y citadas, por los asistentes de IA.', blocks: [
-  { t: 'Quién', d: 'Sorevo lo pone en marcha Jules Tommy Martin, estudiante francés de gestión en Esade (Barcelona), que trabaja en francés, inglés y español.' },
+  { t: 'Quién', d: 'Sorevo lo pone en marcha Jules Tommy Martin, estudiante francés de gestión en Esade (Barcelona), que trabaja en francés, inglés y español. Sorevo (sorevo.eu) es un servicio de visibilidad en las IA para pymes, con sede en Barcelona. Sin relación con SOREVO Environnement, empresa de reciclaje.' },
   { t: 'Por qué', d: 'Cuando un cliente pregunta a una IA a quién elegir, la respuesta depende de lo que la IA ha podido entender de su empresa. Muchas pymes nunca han comprobado qué dicen estas herramientas de ellas.' },
   { t: 'Cómo trabajamos', d: 'Primero medimos, después actuamos, y volvemos a medir. Escribimos lo que está incluido y lo que no. No fabricamos reseñas ni mensajes falsos.' },
   { t: 'Dónde estamos', d: 'Sorevo está empezando. Aún no tenemos casos de cliente publicados: ese es el objeto del programa piloto.' } ] },
