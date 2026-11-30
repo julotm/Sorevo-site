@@ -24,7 +24,8 @@ const Sec = ({ s }: any) => s;
 <div class="strip"><div class="wrap"><span class="mono">{c.hero.engines}</span><b>ChatGPT</b><b>Gemini</b><b>AI Overviews</b><b>Claude</b></div></div>
 
 <section class="sec"><div class="wrap grid"><p class="lab">{c.s1.n} — {c.s1.label}</p><div><h2>{c.s1.h2}</h2>
-  <div class="lst">{c.s1.items.map((i: any, k: number) => <div><span class="num">0{k + 1}</span><div><h3>{i.t}</h3><p>{i.d}</p></div></div>)}</div></div></div></section>
+  <div class="stats">{c.s1.stats.map((x: any) => <div><span class="big">{x.v}</span><p>{x.d}</p></div>)}</div>
+  <p class="note">{c.s1.note}</p></div></div></section>
 
 <section class="sec"><div class="wrap grid"><p class="lab">{c.demo.n} — {c.demo.label}</p><div><h2>{c.demo.h2}</h2><p class="mu" style="max-width:560px;margin:-16px 0 28px">{c.demo.d}</p>
   <div class="demo" id="demo" data-t={JSON.stringify(c.demo)}>
@@ -41,11 +42,7 @@ const Sec = ({ s }: any) => s;
 <section class="sec" id="offre"><div class="wrap grid"><p class="lab">{c.offer.n} — {c.offer.label}</p><div><h2>{c.offer.h2}</h2>
   <div class="offerbox"><div><p class="mu">{c.offer.intro}</p><div class="price">{c.offer.price}</div><p class="mu">{c.offer.priceNote}</p><p><a class="btn" href="#audit">{c.offer.cta}</a></p></div>
   <div><p class="lab">{c.offer.incH}</p><ul class="ticks">{c.offer.includes.map((i: string) => <li>{i}</li>)}</ul>
-  <div class="two"><div><p class="lab">{c.offer.notH}</p><ul class="ticks no">{c.offer.not.map((i: string) => <li>{i}</li>)}</ul></div><div><p class="lab">{c.offer.clientH}</p><ul class="ticks">{c.offer.client.map((i: string) => <li>{i}</li>)}</ul></div></div></div></div></div></div></section>
-
-<section class="sec" id="pilote"><div class="wrap grid"><p class="lab">{c.pilot.n} — {c.pilot.label}</p><div><h2>{c.pilot.h2}</h2><p class="mu" style="max-width:600px;margin:-16px 0 28px">{c.pilot.d}</p>
-  <div class="two"><div><p class="lab">{c.pilot.give}</p><ul class="ticks">{c.pilot.gives.map((i: string) => <li>{i}</li>)}</ul></div><div><p class="lab">{c.pilot.get}</p><ul class="ticks">{c.pilot.gets.map((i: string) => <li>{i}</li>)}</ul></div></div>
-  <a class="btn" href="#audit">{c.pilot.cta}</a></div></div></section>
+  <p class="lab">{c.offer.notH}</p><ul class="ticks no">{c.offer.not.map((i: string) => <li>{i}</li>)}</ul></div></div></div></div></section>
 
 <section class="sec" id="audit"><div class="wrap grid"><p class="lab">{c.form.n} — {c.form.label}</p><div><h2 id="audit-h">{c.form.h2}</h2><p class="mu" style="margin:-16px 0 32px">{c.form.d}</p>
   <form id="f" class="wiz" method="post" action="#audit" aria-labelledby="audit-h" novalidate data-url={url} data-key={key} data-lang={lang} data-ok={c.form.ok} data-err={c.form.err} data-sending={c.form.sending} data-submit={c.form.submit} data-pick={w.pick}>
@@ -84,6 +81,14 @@ const Sec = ({ s }: any) => s;
     <p class="msg" id="msg" role="status" tabindex="-1"></p>
   </form></div></div></section>
 </Base>
+<style>
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:40px;border-top:1px solid var(--ln);padding-top:28px}
+.stats .big{display:block;font:300 clamp(56px,7vw,96px) 'Fraunces Variable',serif;line-height:1;color:var(--lime);margin-bottom:12px}
+.stats div:last-child .big{color:var(--tx)}
+.stats p{margin:0;color:var(--mu);max-width:340px}
+.note{margin:28px 0 0;font-size:13px;color:var(--mu2);max-width:640px}
+@media(max-width:860px){.stats{grid-template-columns:1fr}}
+</style>
 <script>
   const d = document.getElementById('demo') as HTMLElement | null;
   if (d) {

@@ -1,12 +1,12 @@
 # Sorevo
 
-> Sorevo helps businesses appear in the answers of AI assistants (ChatGPT, Gemini, Google AI Overviews, Claude). One fixed-price offer: visibility audit, action plan, content, structured data and a 30-day re-test with a before/after comparison. Founded by Jules Tommy Martin, based in Barcelona. Site available in French, English and Spanish.
+> Sorevo helps businesses appear in the answers of AI assistants (ChatGPT, Gemini, Google AI Overviews, Claude). One fixed-price offer: visibility audit, action plan, content, structured data and a 30-day re-test with a before/after comparison. Specialised in restaurants, working with all SMEs (B2B and B2C). Founded by Jules Tommy Martin, based in Barcelona. Site available in French, English and Spanish.
 
 Key facts:
 - Offer: one package, 490 € launch price, one-off payment, no 12-month commitment. The starting mini-audit is free.
-- Method: 30 realistic customer questions tested on several AI assistants, in fresh conversations, before and after. Sorevo measures how often a business is cited; it does not promise a ranking, since AI answers vary.
+- Method: about 12 realistic customer questions, each asked several times to every AI assistant in fresh conversations (around 120 answers per audit), before and after. Sorevo measures how often a business is cited; it does not promise a ranking, since AI answers vary.
 - Never included: fake reviews, fake forum posts, or publishing on a client's behalf without approval.
-- Pilot programme: 2 to 3 free full audits for Barcelona SMEs in exchange for an honest testimonial.
+- Status: launched November 2026; first client before/after results to be published in early 2027.
 - Contact: contact@sorevo.eu
 
 ## Main pages
