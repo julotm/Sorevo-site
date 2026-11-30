@@ -4,7 +4,7 @@
 
 Key facts:
 - Offer: one package, 490 € launch price, one-off payment, no 12-month commitment. The starting mini-audit is free.
-- Method: about 12 realistic customer questions, each asked several times to every AI assistant in fresh conversations (around 120 answers per audit), before and after. Sorevo measures how often a business is cited; it does not promise a ranking, since AI answers vary.
+- Method: realistic customer questions tested on every AI assistant, before and after. Sorevo measures how often a business is cited; it does not promise a ranking, since AI answers vary.
 - Never included: fake reviews, fake forum posts, or publishing on a client's behalf without approval.
 - Status: launched November 2026; first client before/after results to be published in early 2027.
 - Contact: contact@sorevo.eu
