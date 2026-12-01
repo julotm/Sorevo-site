@@ -2,6 +2,7 @@ export const langs = ['fr', 'en', 'es'] as const;
 export type Lang = (typeof langs)[number];
 export const slugs = ['choose-an-agency', 'geo-vs-seo', 'self-test'] as const;
 export const PRICE = '490 €';
+export const SUIVI = '99 €';
 export const DATE = '2026-11-24';
 export const t: Record<Lang, any> = {
 fr: {
@@ -19,14 +20,14 @@ fr: {
   { when: 'Semaine 1', t: 'Mesurer', d: "Nous posons à chaque IA les questions de vos clients. Vous voyez où vous en êtes, et qui est cité à votre place." },
   { when: 'Semaines 2 à 4', t: 'Corriger', d: "Vous recevez un plan clair et les contenus rédigés, prêts à publier. Nous vérifions avec vous la mise en ligne." },
   { when: '30 jours après', t: 'Retester', d: "Mêmes questions, mêmes IA. Vous voyez ce qui a bougé, chiffres à l'appui." } ] },
- offer: { n: '04', label: "L'offre", h2: 'Une seule offre, tout est écrit', intro: "Pas de menu à rallonge. Un forfait, un périmètre clair, un livrable à la fin. Pas d'engagement de 12 mois.", price: PRICE, priceNote: "Prix de lancement, paiement unique. L'audit de départ est gratuit.", incH: 'Inclus', includes: [
+ offer: { n: '04', label: "L'offre", h2: 'Deux formules, tout est écrit', intro: "Un pack au périmètre clair, payé une fois. Et si vous voulez rester visible dans la durée, un suivi mensuel sans engagement.", price: PRICE, priceNote: "Pack : prix de lancement, paiement unique. L'audit de départ est gratuit.", follow: { h: 'Option : suivi mensuel', price: SUIVI + ' / mois', note: "À partir du 2e mois, sans engagement, résiliable chaque mois. 12 mois payés d'avance = 2 mois offerts.", items: [ "Nouvelle mesure chaque mois, avec l'évolution face à vos concurrents", "1 à 2 actions ou contenus par mois", "Les changements des IA qui vous concernent, appliqués" ] }, incH: 'Inclus', includes: [
   "Audit de départ sur ChatGPT, Gemini, AI Overviews et Claude",
   "Plan d'actions clair et priorisé",
   "Contenus clés rédigés, prêts à publier",
   "Re-test à 30 jours avec comparatif avant/après" ],
   notH: 'Jamais', not: ["Ni faux avis, ni faux messages, ni publication sans votre accord"], cta: 'Commencer par le mini-audit gratuit' },
  isnt: { h2: "Ce que Sorevo n'est pas", items: [
-  "Un logiciel ou un abonnement : c'est un service réalisé par une personne, avec un livrable à la fin.",
+  "Un logiciel : c'est un service réalisé par une personne, avec des livrables écrits.",
   "Une promesse de position : aucune IA ne peut être achetée ni garantie.",
   "Du spam de liens ou de faux avis : nous travaillons uniquement avec des sources légitimes." ] },
  limits: { n: '06', label: 'Nos limites', h2: 'Ce que nous ne savons pas (encore)', items: [
@@ -50,7 +51,7 @@ fr: {
   { q: 'Garantissez-vous une place dans les réponses ?', a: "Non. Les réponses des IA varient selon le moment, la formulation et la source. Nous mesurons avant et après et nous vous montrons les écarts, sans promesse de résultat." },
   { q: 'Combien de temps faut-il ?', a: "L'audit prend quelques jours, les actions quelques semaines, puis le re-test a lieu 30 jours après la mise en ligne. Les modèles n'actualisent pas tous leurs sources au même rythme." },
   { q: 'Dois-je refaire mon site ?', a: "Pas forcément. Nous commençons par vos pages clés et vos données structurées. Si le site bloque tout, nous vous le disons dans le rapport." },
-  { q: 'Pourquoi un prix unique ?', a: "Pour que ce soit lisible : un périmètre écrit, un livrable, pas d'engagement de 12 mois." },
+  { q: 'Pack ou suivi mensuel ?', a: "Le pack (490 €, paiement unique) couvre l'audit, le plan d'actions, les contenus et le re-test à 30 jours. Le suivi (99 €/mois, sans engagement) continue ensuite : nouvelle mesure chaque mois et nouvelles actions quand les IA évoluent. 12 mois payés d'avance = 2 mois offerts." },
   { q: 'Que dois-je faire de mon côté ?', a: "Publier les contenus sur votre site (ou nous donner un accès à votre nom, jamais votre mot de passe), valider les informations sur votre entreprise, et nous répondre sous 3 jours ouvrés pendant les 30 jours." },
   { q: 'Travaillez-vous avec tous les secteurs ?', a: "Oui. Nous accompagnons toutes les PME, en B2B comme en B2C, en français, anglais et espagnol. Écrivez-nous pour en parler." },
   { q: 'Faites-vous du faux contenu ou de faux avis ?', a: "Jamais. Ce serait illégal, risqué pour votre réputation, et les IA le détectent de plus en plus." },
@@ -115,14 +116,14 @@ en: {
   { when: 'Week 1', t: 'Measure', d: 'We ask each AI the questions your customers ask. You see where you stand, and who gets cited instead of you.' },
   { when: 'Weeks 2 to 4', t: 'Fix', d: 'You get a clear plan and the content written, ready to publish. We check the go-live with you.' },
   { when: '30 days later', t: 'Re-test', d: 'Same questions, same AIs. You see what moved, with the numbers.' } ] },
- offer: { n: '04', label: 'The offer', h2: 'One offer, everything written down', intro: 'No endless menu. One package, a clear scope, one deliverable at the end. No 12-month commitment.', price: PRICE, priceNote: 'Launch price, one-off payment. The starting audit is free.', incH: 'Included', includes: [
+ offer: { n: '04', label: 'The offer', h2: 'Two options, everything written down', intro: 'A package with a clear scope, paid once. And if you want to stay visible over time, a monthly follow-up with no commitment.', price: PRICE, priceNote: 'Package: launch price, one-off payment. The starting audit is free.', follow: { h: 'Option: monthly follow-up', price: SUIVI + ' / month', note: 'From the 2nd month, no commitment, cancel any month. 12 months paid upfront = 2 months free.', items: [ 'A new measurement every month, showing how you compare with competitors', '1 to 2 actions or pieces of content per month', 'AI changes that affect you, applied' ] }, incH: 'Included', includes: [
   'Starting audit on ChatGPT, Gemini, AI Overviews and Claude',
   'Clear, prioritised action plan',
   'Key content written, ready to publish',
   '30-day re-test with before/after comparison' ],
   notH: 'Never', not: ['No fake reviews, no fake posts, nothing published without your approval'], cta: 'Start with the free mini-audit' },
  isnt: { h2: 'What Sorevo is not', items: [
-  'Software or a subscription: it is a service delivered by a person, with a deliverable at the end.',
+  'Software: it is a service delivered by a person, with written deliverables.',
   'A promise of ranking: no AI can be bought or guaranteed.',
   'Link spam or fake reviews: we only work with legitimate sources.' ] },
  limits: { n: '06', label: 'Our limits', h2: 'What we do not (yet) know', items: [
@@ -146,7 +147,7 @@ en: {
   { q: 'Do you guarantee a place in the answers?', a: 'No. AI answers vary by time, wording and source. We measure before and after and show you the differences, with no promise of results.' },
   { q: 'How long does it take?', a: 'The audit takes a few days, actions a few weeks, then the re-test happens 30 days after publication. Models do not all refresh their sources at the same pace.' },
   { q: 'Do I need to rebuild my site?', a: 'Not necessarily. We start with your key pages and structured data. If the site blocks everything, we tell you in the report.' },
-  { q: 'Why a single price?', a: 'To keep it readable: a written scope, one deliverable, no 12-month commitment.' },
+  { q: 'Package or monthly follow-up?', a: 'The package (490 €, one-off payment) covers the audit, action plan, content and the 30-day re-test. The follow-up (99 €/month, no commitment) carries on from there: a new measurement every month and new actions as AI assistants change. 12 months paid upfront = 2 months free.' },
   { q: 'What do I need to do on my side?', a: 'Publish the content on your site (or give us access in our own name, never your password), validate the facts about your business, and reply within 3 working days during the 30 days.' },
   { q: 'Do you work with every sector?', a: 'Yes. We work with all SMEs, B2B as much as B2C, in French, English and Spanish. Write to us to talk it through.' },
   { q: 'Do you create fake content or reviews?', a: 'Never. It would be illegal, risky for your reputation, and AI increasingly detects it.' },
@@ -211,14 +212,14 @@ es: {
   { when: 'Semana 1', t: 'Medir', d: 'Hacemos a cada IA las preguntas de sus clientes. Verá dónde está y a quién citan en su lugar.' },
   { when: 'Semanas 2 a 4', t: 'Corregir', d: 'Recibe un plan claro y los contenidos redactados, listos para publicar. Comprobamos con usted la publicación.' },
   { when: '30 días después', t: 'Re-test', d: 'Mismas preguntas, mismas IA. Verá qué ha cambiado, con cifras.' } ] },
- offer: { n: '04', label: 'La oferta', h2: 'Una sola oferta, todo por escrito', intro: 'Sin menús interminables. Un paquete, un alcance claro y un entregable final. Sin compromiso de 12 meses.', price: PRICE, priceNote: 'Precio de lanzamiento, pago único. La auditoría inicial es gratuita.', incH: 'Incluido', includes: [
+ offer: { n: '04', label: 'La oferta', h2: 'Dos fórmulas, todo por escrito', intro: 'Un paquete con un alcance claro, pagado una vez. Y si quiere seguir visible en el tiempo, un seguimiento mensual sin compromiso.', price: PRICE, priceNote: 'Paquete: precio de lanzamiento, pago único. La auditoría inicial es gratuita.', follow: { h: 'Opción: seguimiento mensual', price: SUIVI + ' / mes', note: 'A partir del 2.º mes, sin compromiso, cancelable cada mes. 12 meses pagados por adelantado = 2 meses gratis.', items: [ 'Una nueva medición cada mes, con la evolución frente a sus competidores', '1 a 2 acciones o contenidos al mes', 'Los cambios de las IA que le afectan, aplicados' ] }, incH: 'Incluido', includes: [
   'Auditoría inicial en ChatGPT, Gemini, AI Overviews y Claude',
   'Plan de acciones claro y priorizado',
   'Contenidos clave redactados, listos para publicar',
   'Re-test a 30 días con comparativa antes/después' ],
   notH: 'Nunca', not: ['Ni reseñas falsas, ni mensajes falsos, ni publicar sin su acuerdo'], cta: 'Empezar con la mini-auditoría gratis' },
  isnt: { h2: 'Lo que Sorevo no es', items: [
-  'Un software o una suscripción: es un servicio realizado por una persona, con un entregable al final.',
+  'Un software: es un servicio realizado por una persona, con entregables por escrito.',
   'Una promesa de posición: ninguna IA se puede comprar ni garantizar.',
   'Spam de enlaces o reseñas falsas: solo trabajamos con fuentes legítimas.' ] },
  limits: { n: '06', label: 'Nuestros límites', h2: 'Lo que (todavía) no sabemos', items: [
@@ -242,7 +243,7 @@ es: {
   { q: '¿Garantizan un lugar en las respuestas?', a: 'No. Las respuestas de las IA varían según el momento, la formulación y la fuente. Medimos antes y después y le mostramos las diferencias, sin prometer resultados.' },
   { q: '¿Cuánto tarda?', a: 'La auditoría lleva unos días, las acciones unas semanas y el re-test se hace 30 días después de publicar. No todos los modelos actualizan sus fuentes al mismo ritmo.' },
   { q: '¿Tengo que rehacer mi web?', a: 'No necesariamente. Empezamos por sus páginas clave y sus datos estructurados. Si la web lo bloquea todo, se lo decimos en el informe.' },
-  { q: '¿Por qué un precio único?', a: 'Para que sea claro: un alcance escrito, un entregable, sin compromiso de 12 meses.' },
+  { q: '¿Paquete o seguimiento mensual?', a: 'El paquete (490 €, pago único) cubre la auditoría, el plan de acciones, los contenidos y el re-test a 30 días. El seguimiento (99 €/mes, sin compromiso) continúa después: una nueva medición cada mes y nuevas acciones cuando las IA cambian. 12 meses pagados por adelantado = 2 meses gratis.' },
   { q: '¿Qué tengo que hacer yo?', a: 'Publicar los contenidos en su web (o darnos un acceso a nuestro nombre, nunca su contraseña), validar los datos de su empresa y respondernos en 3 días laborables durante los 30 días.' },
   { q: '¿Trabajan con todos los sectores?', a: 'Sí. Trabajamos con todas las pymes, tanto B2B como B2C, en francés, inglés y español. Escríbanos para hablarlo.' },
   { q: '¿Crean contenido o reseñas falsas?', a: 'Nunca. Sería ilegal, arriesgado para su reputación y las IA lo detectan cada vez más.' },
