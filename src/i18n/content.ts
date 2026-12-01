@@ -63,7 +63,7 @@ fr: {
   { q: 'JSON-LD', a: "Le format dans lequel on écrit ces données structurées sur une page web." },
   { q: 'Prompt', a: "La question ou consigne que l'utilisateur écrit à l'IA." } ] },
  legal: { h1: 'Mentions légales', blocks: [
-  { t: 'Éditeur du site', d: "Jules Tommy Martin, entrepreneur individuel (EI). Adresse : [À COMPLÉTER]. SIRET : [À COMPLÉTER]. E-mail : contact@sorevo.eu. Directeur de la publication : Jules Tommy Martin." },
+  { t: 'Éditeur du site', d: "Jules Tommy Martin, entrepreneur individuel (EI). Adresse : 49 rue de Versailles, 78150 Le Chesnay-Rocquencourt, France. SIRET : 133 545 905 00019. TVA non applicable, art. 293 B du CGI. E-mail : contact@sorevo.eu. Directeur de la publication : Jules Tommy Martin." },
   { t: 'Hébergement', d: 'Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis (Cloudflare Pages).' },
   { t: 'Propriété intellectuelle', d: "Les textes, le logo et la mise en page du site sont la propriété de l'éditeur. Toute reproduction sans accord écrit est interdite." },
   { t: 'Responsabilité', d: "Le contenu du site est fourni à titre informatif. Les réponses des assistants IA varient d'une requête à l'autre : aucun résultat n'est garanti." },
@@ -159,7 +159,7 @@ en: {
   { q: 'JSON-LD', a: 'The format in which that structured data is written on a web page.' },
   { q: 'Prompt', a: 'The question or instruction a user writes to the AI.' } ] },
  legal: { h1: 'Legal notice', blocks: [
-  { t: 'Site publisher', d: 'Jules Tommy Martin, sole proprietor (EI). Address: [TO COMPLETE]. SIRET: [TO COMPLETE]. Email: contact@sorevo.eu. Publication director: Jules Tommy Martin.' },
+  { t: 'Site publisher', d: 'Jules Tommy Martin, sole proprietor (EI). Address: 49 rue de Versailles, 78150 Le Chesnay-Rocquencourt, France. SIRET: 133 545 905 00019. VAT not applicable (French micro-enterprise, art. 293 B CGI). Email: contact@sorevo.eu. Publication director: Jules Tommy Martin.' },
   { t: 'Hosting', d: 'Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA (Cloudflare Pages).' },
   { t: 'Intellectual property', d: "The site's texts, logo and layout belong to the publisher. Reproduction without written consent is prohibited." },
   { t: 'Liability', d: 'Content is provided for information. AI assistant answers vary from one query to the next: no result is guaranteed.' },
@@ -255,7 +255,7 @@ es: {
   { q: 'JSON-LD', a: 'El formato en el que se escriben esos datos estructurados en una página web.' },
   { q: 'Prompt', a: 'La pregunta o instrucción que el usuario escribe a la IA.' } ] },
  legal: { h1: 'Aviso legal', blocks: [
-  { t: 'Titular del sitio', d: 'Jules Tommy Martin, empresario individual (EI). Dirección: [POR COMPLETAR]. SIRET: [POR COMPLETAR]. Correo: contact@sorevo.eu. Director de la publicación: Jules Tommy Martin.' },
+  { t: 'Titular del sitio', d: 'Jules Tommy Martin, empresario individual (EI). Dirección: 49 rue de Versailles, 78150 Le Chesnay-Rocquencourt, France. SIRET: 133 545 905 00019. IVA no aplicable (microempresa francesa, art. 293 B del CGI). Correo: contact@sorevo.eu. Director de la publicación: Jules Tommy Martin.' },
   { t: 'Alojamiento', d: 'Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, EE. UU. (Cloudflare Pages).' },
   { t: 'Propiedad intelectual', d: 'Los textos, el logotipo y el diseño del sitio son propiedad del titular. Queda prohibida su reproducción sin autorización escrita.' },
   { t: 'Responsabilidad', d: 'El contenido se ofrece a título informativo. Las respuestas de los asistentes de IA varían de una consulta a otra: no se garantiza ningún resultado.' },
