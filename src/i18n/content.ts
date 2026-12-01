@@ -52,7 +52,7 @@ fr: {
   { q: 'Dois-je refaire mon site ?', a: "Pas forcément. Nous commençons par vos pages clés et vos données structurées. Si le site bloque tout, nous vous le disons dans le rapport." },
   { q: 'Pourquoi un prix unique ?', a: "Pour que ce soit lisible : un périmètre écrit, un livrable, pas d'engagement de 12 mois." },
   { q: 'Que dois-je faire de mon côté ?', a: "Publier les contenus sur votre site (ou nous donner un accès à votre nom, jamais votre mot de passe), valider les informations sur votre entreprise, et nous répondre sous 3 jours ouvrés pendant les 30 jours." },
-  { q: 'Travaillez-vous avec tous les secteurs ?', a: "Oui. Nous sommes spécialisés dans la restauration, mais nous accompagnons toutes les PME, en B2B comme en B2C, en français, anglais et espagnol. Écrivez-nous pour en parler." },
+  { q: 'Travaillez-vous avec tous les secteurs ?', a: "Oui. Nous accompagnons toutes les PME, en B2B comme en B2C, en français, anglais et espagnol. Écrivez-nous pour en parler." },
   { q: 'Faites-vous du faux contenu ou de faux avis ?', a: "Jamais. Ce serait illégal, risqué pour votre réputation, et les IA le détectent de plus en plus." },
   { q: 'Que faites-vous de mes données ?', a: "Seules les informations du formulaire sont conservées pour répondre à votre demande. Voir les mentions légales." } ],
   glossary: [
@@ -148,7 +148,7 @@ en: {
   { q: 'Do I need to rebuild my site?', a: 'Not necessarily. We start with your key pages and structured data. If the site blocks everything, we tell you in the report.' },
   { q: 'Why a single price?', a: 'To keep it readable: a written scope, one deliverable, no 12-month commitment.' },
   { q: 'What do I need to do on my side?', a: 'Publish the content on your site (or give us access in our own name, never your password), validate the facts about your business, and reply within 3 working days during the 30 days.' },
-  { q: 'Do you work with every sector?', a: 'Yes. We specialise in restaurants, but we work with all SMEs, B2B as much as B2C, in French, English and Spanish. Write to us to talk it through.' },
+  { q: 'Do you work with every sector?', a: 'Yes. We work with all SMEs, B2B as much as B2C, in French, English and Spanish. Write to us to talk it through.' },
   { q: 'Do you create fake content or reviews?', a: 'Never. It would be illegal, risky for your reputation, and AI increasingly detects it.' },
   { q: 'What do you do with my data?', a: 'Only the form data is kept, to answer your request. See the privacy page.' } ],
   glossary: [
@@ -244,7 +244,7 @@ es: {
   { q: '¿Tengo que rehacer mi web?', a: 'No necesariamente. Empezamos por sus páginas clave y sus datos estructurados. Si la web lo bloquea todo, se lo decimos en el informe.' },
   { q: '¿Por qué un precio único?', a: 'Para que sea claro: un alcance escrito, un entregable, sin compromiso de 12 meses.' },
   { q: '¿Qué tengo que hacer yo?', a: 'Publicar los contenidos en su web (o darnos un acceso a nuestro nombre, nunca su contraseña), validar los datos de su empresa y respondernos en 3 días laborables durante los 30 días.' },
-  { q: '¿Trabajan con todos los sectores?', a: 'Sí. Estamos especializados en restauración, pero trabajamos con todas las pymes, tanto B2B como B2C, en francés, inglés y español. Escríbanos para hablarlo.' },
+  { q: '¿Trabajan con todos los sectores?', a: 'Sí. Trabajamos con todas las pymes, tanto B2B como B2C, en francés, inglés y español. Escríbanos para hablarlo.' },
   { q: '¿Crean contenido o reseñas falsas?', a: 'Nunca. Sería ilegal, arriesgado para su reputación y las IA lo detectan cada vez más.' },
   { q: '¿Qué hacen con mis datos?', a: 'Solo se conservan los datos del formulario para responder a su solicitud. Consulte la página de privacidad.' } ],
   glossary: [
