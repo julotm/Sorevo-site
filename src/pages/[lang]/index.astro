@@ -176,18 +176,10 @@ const Sec = ({ s }: any) => s;
       if (bad) { (st.querySelector('input') as HTMLInputElement).focus(); return false; }
       return true;
     };
-    // "I just have a question" (last option) skips the audit and opens the contact form
-    const needs = [...f.querySelectorAll<HTMLInputElement>('input[name=need]')];
-    const goNext = () => {
-      if (needs[needs.length - 1].checked) {
-        document.getElementById('contact')!.scrollIntoView();
-        (document.getElementById('c-first') as HTMLInputElement).focus({ preventScroll: true });
-      } else show(1);
-    };
     f.classList.add('js'); prog.hidden = false; syncUrl(); show(0, false);
     f.addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest('button');
-      if (b?.classList.contains('nx') && stepOk(cur)) { if (cur === 0) goNext(); else show(cur + 1); }
+      if (b?.classList.contains('nx') && stepOk(cur)) show(cur + 1);
       if (b?.classList.contains('bk')) show(cur - 1);
     });
     f.addEventListener('change', (e) => {
@@ -199,7 +191,7 @@ const Sec = ({ s }: any) => s;
     // One-click advance for pointer users only; keyboard users move between options with arrows and confirm with Continue
     f.addEventListener('click', (e) => {
       const x = e.target as HTMLInputElement;
-      if (x.type === 'radio' && x.name === 'need' && e.detail > 0) setTimeout(() => goNext(), 180);
+      if (x.type === 'radio' && x.name === 'need' && e.detail > 0) setTimeout(() => show(1), 180);
     });
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
