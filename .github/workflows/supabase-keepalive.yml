@@ -1,0 +1,16 @@
+# Free Supabase projects pause after 7 days without activity, which breaks the site forms.
+# This pings the database twice a week. The key below is the public (publishable) key,
+# already visible in the site's HTML; it can only call the keepalive() function and insert form rows.
+name: Supabase keep-alive
+on:
+  schedule:
+    - cron: '17 6 * * 1,4'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -fsS -X POST "https://ikyajmvlplzsgylvhzgj.supabase.co/rest/v1/rpc/keepalive" \
+            -H "apikey: sb_publishable_HPwAbFWl0EwJmjYC3IeNLQ_vsWSC9ff" \
+            -H "Content-Type: application/json" -d '{}'
