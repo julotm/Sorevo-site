@@ -24,7 +24,9 @@ const Sec = ({ s }: any) => s;
 <div class="strip"><div class="wrap"><span class="mono">{c.hero.engines}</span><b>ChatGPT</b><b>Gemini</b><b>AI Overviews</b><b>Claude</b></div></div>
 
 <section class="sec"><div class="wrap grid"><p class="lab">{c.s1.n} — {c.s1.label}</p><div><h2>{c.s1.h2}</h2>
-  <div class="stats">{c.s1.stats.map((x: any) => <div><span class="big">{x.v}</span><p>{x.d}</p></div>)}</div>
+  <div class="stats one">{c.s1.stats.map((x: any) => <div><span class="big">{x.v}</span><p>{x.d}</p></div>)}</div>
+  <div class="s1more">{c.s1.more.map((t: string) => <p>{t}</p>)}</div>
+  <p><a class="lnk" href="#demo">{c.s1.cta} ↓</a></p>
   <p class="note">{c.s1.note}</p></div></div></section>
 
 <section class="sec"><div class="wrap grid"><p class="lab">{c.demo.n} — {c.demo.label}</p><div><h2>{c.demo.h2}</h2><p class="mu" style="max-width:560px;margin:-16px 0 28px">{c.demo.d}</p>
@@ -102,6 +104,8 @@ const Sec = ({ s }: any) => s;
 .stats .big{display:block;font:300 clamp(56px,7vw,96px) 'Fraunces Variable',serif;line-height:1;color:var(--lime);margin-bottom:12px}
 .stats div:last-child .big{color:var(--tx)}
 .stats p{margin:0;color:var(--mu);max-width:340px}
+.stats.one{grid-template-columns:1fr}.stats.one p{max-width:560px;color:var(--tx)}
+.s1more{margin:24px 0 8px;max-width:560px}.s1more p{margin:0 0 12px;color:var(--mu)}
 .cform textarea{resize:vertical;min-height:140px;font-size:max(1rem,19px)}.cform input:not([type=checkbox]){min-height:48px;font-size:max(1rem,19px)}.cform :user-invalid{border-color:#ff8a8a}
 .note{margin:28px 0 0;font-size:13px;color:var(--mu2);max-width:640px}
 @media(max-width:860px){.stats{grid-template-columns:1fr}}
