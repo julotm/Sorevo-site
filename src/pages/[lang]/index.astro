@@ -14,13 +14,25 @@ const key = import.meta.env.PUBLIC_SUPABASE_KEY ?? '';
 const Sec = ({ s }: any) => s;
 ---
 <Base lang={lang} title={c.title} desc={c.desc} jsonld={jsonld}>
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="wrap hero-g"><div>
   <p class="mono">{c.hero.label}</p>
   <h1 style="margin-top:20px">{c.hero.a}<em>{c.hero.b}</em>{c.hero.c}</h1>
   <p class="sub">{c.hero.sub}</p>
   <div class="row"><a class="btn" href="#audit">{c.hero.cta1}</a><a class="lnk" href="#offre">{c.hero.cta2} →</a></div>
   <p class="disc">{c.hero.disc}</p>
   <a class="by" href="#moi"><img src="/jules-avatar.jpg" alt="" width="40" height="40" />{c.hero.by} →</a>
+  </div>
+  <figure class="proof">
+    <p class="pb">{c.hero.proof.before}</p>
+    <div class="pc">
+      <div class="ph"><span class="mono">{c.hero.proof.lab}</span><span class="pw">{c.hero.proof.when}</span></div>
+      <p class="pq"><span>What is sorevo ?</span></p>
+      <p class="pa">Sorevo is a name used by several different products and businesses. The most notable current ones I found are:</p>
+      <p class="pa"><b>1. Sorevo (Barcelona)</b> – An AI visibility and marketing agency that helps businesses appear in answers from ChatGPT, Gemini and Google AI. <span class="src">Sortlist +1</span></p>
+      <p class="po">{c.hero.proof.others}</p>
+    </div>
+    <figcaption><a class="lnk" href="/chatgpt-sorevo-2026-12-12.png" target="_blank" rel="noopener">{c.hero.proof.see} →</a></figcaption>
+  </figure>
 </div></section>
 <div class="strip"><div class="wrap"><span class="mono">{c.hero.engines}</span><b>ChatGPT</b><b>Gemini</b><b>AI Overviews</b><b>Claude</b></div></div>
 
@@ -118,6 +130,15 @@ const Sec = ({ s }: any) => s;
 .me .row{margin:24px 0 36px;display:flex;flex-wrap:wrap;gap:20px;align-items:center}
 .mytest{border-top:1px solid var(--ln);padding-top:24px;max-width:560px}.mytest .big{display:block;font:300 clamp(48px,6vw,80px) 'Fraunces Variable',serif;line-height:1;color:var(--tx);margin:8px 0 12px}.mytest p:last-child{color:var(--mu);margin:0}
 @media(max-width:860px){.me{grid-template-columns:1fr}.me-ph{max-width:360px}}
+.hero-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+.proof{margin:0}.pb{color:var(--mu);font-size:15px;margin:0 0 14px}
+.pc{background:#f7f7f5;color:#1a1a1a;border-radius:14px;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35);font:400 15px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+.ph{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid #e3e3df;padding-bottom:10px;margin-bottom:14px}.ph .mono{color:#555;font-size:11px}.pw{font-size:12px;color:#777}
+.pq{text-align:right;margin:0 0 14px}.pq span{display:inline-block;border:1.5px dashed #bbb;border-radius:18px;padding:6px 14px}
+.pa{margin:0 0 10px}.pa b{font-weight:650}.src{display:inline-block;font-size:11px;color:#666;background:#ececea;border-radius:999px;padding:1px 8px;vertical-align:1px}
+.po{margin:4px 0 0;color:#888;font-size:13px;font-style:italic}
+.proof figcaption{margin-top:12px;font-size:14px}
+@media(max-width:1000px){.hero-g{grid-template-columns:1fr;gap:40px}}
 .note{margin:28px 0 0;font-size:13px;color:var(--mu2);max-width:640px}
 @media(max-width:860px){.stats{grid-template-columns:1fr}}
 </style>
