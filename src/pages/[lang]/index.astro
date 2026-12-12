@@ -22,16 +22,33 @@ const Sec = ({ s }: any) => s;
   <p class="disc">{c.hero.disc}</p>
   <a class="by" href="#moi"><img src="/jules-avatar.jpg" alt="" width="40" height="40" />{c.hero.by} →</a>
   </div>
-  <figure class="proof">
-    <p class="pb">{c.hero.proof.before}</p>
-    <div class="pc">
-      <div class="ph"><span class="mono">{c.hero.proof.lab}</span><span class="pw">{c.hero.proof.when}</span></div>
-      <p class="pq"><span>What is sorevo ?</span></p>
-      <p class="pa">Sorevo is a name used by several different products and businesses. The most notable current ones I found are:</p>
-      <p class="pa"><b>1. Sorevo (Barcelona)</b> – An AI visibility and marketing agency that helps businesses appear in answers from ChatGPT, Gemini and Google AI. <span class="src">Sortlist +1</span></p>
-      <p class="po">{c.hero.proof.others}</p>
+  <figure class="proof" id="proof" aria-label={c.hero.proof.aria}>
+    <div class="seg" role="tablist">
+      <button type="button" role="tab" data-k="b" aria-selected="true" class="on"><b>{c.hero.proof.tabB}</b><span>{c.hero.proof.bd}</span></button>
+      <button type="button" role="tab" data-k="a" aria-selected="false"><b>{c.hero.proof.tabA}</b><span>{c.hero.proof.ad}</span></button>
+      <i class="seg-i" aria-hidden="true"></i>
     </div>
-    <figcaption><a class="lnk" href="/chatgpt-sorevo-2026-12-12.png" target="_blank" rel="noopener">{c.hero.proof.see} →</a></figcaption>
+    <div class="gpt">
+      <div class="gpt-bar"><span class="gpt-logo">ChatGPT</span><span class="gpt-temp"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/></svg>Temporary chat</span></div>
+      <div class="gpt-body">
+        <div class="gpt-q"><span>What is Sorevo ?</span></div>
+        <div class="gpt-stack">
+          <div class="gpt-a" data-k="b">
+            <p><b class="u">SOREVO Environnement</b> is a French company specialising in industrial waste management, recycling and material recovery.</p>
+            <p>Founded in 1984, the company is based in Gennevilliers, France.</p>
+            <div class="imgs"><img src="/gpt-b1.jpg" alt="" width="190" height="152" loading="lazy" /><img src="/gpt-b2.jpg" alt="" width="190" height="152" loading="lazy" /></div>
+          </div>
+          <div class="gpt-a" data-k="a" hidden>
+            <p><b>Sorevo</b> is a name used by several different products and businesses. The most notable current ones I found are:</p>
+            <div class="li me"><span>1.</span><div><b>Sorevo (Barcelona)</b> – An AI visibility and marketing agency that helps businesses appear in answers from ChatGPT, Gemini and Google AI. <span class="pill">Sortlist +1</span></div></div>
+            <div class="li"><span>2.</span><div><b>Sorevo.app</b> – An AI-powered travel-planning app for organising group trips, creating itineraries, maps and splitting expenses. <span class="pill">Sorevo +1</span></div></div>
+            <div class="li"><span>3.</span><div><b>Sorevo (iPhone app)</b> – A personal library for storing and organising SQL code examples. <span class="pill">App Store</span></div></div>
+            <p><b>Where did you come across the name Sorevo?</b> A website, an app, a company, or an advertisement? I can explain the specific one, including whether it's legitimate.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figcaption>{c.hero.proof.note} {c.hero.proof.see} <a href="/chatgpt-sorevo-2026-11-30.png" target="_blank" rel="noopener">{c.hero.proof.seeB}</a> · <a href="/chatgpt-sorevo-2026-12-12.png" target="_blank" rel="noopener">{c.hero.proof.seeA}</a></figcaption>
   </figure>
 </div></section>
 <div class="strip"><div class="wrap"><span class="mono">{c.hero.engines}</span><b>ChatGPT</b><b>Gemini</b><b>AI Overviews</b><b>Claude</b></div></div>
@@ -130,14 +147,27 @@ const Sec = ({ s }: any) => s;
 .me .row{margin:24px 0 36px;display:flex;flex-wrap:wrap;gap:20px;align-items:center}
 .mytest{border-top:1px solid var(--ln);padding-top:24px;max-width:560px}.mytest .big{display:block;font:300 clamp(48px,6vw,80px) 'Fraunces Variable',serif;line-height:1;color:var(--tx);margin:8px 0 12px}.mytest p:last-child{color:var(--mu);margin:0}
 @media(max-width:860px){.me{grid-template-columns:1fr}.me-ph{max-width:360px}}
-.hero-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
-.proof{margin:0}.pb{color:var(--mu);font-size:15px;margin:0 0 14px}
-.pc{background:#f7f7f5;color:#1a1a1a;border-radius:14px;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35);font:400 15px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-.ph{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid #e3e3df;padding-bottom:10px;margin-bottom:14px}.ph .mono{color:#555;font-size:11px}.pw{font-size:12px;color:#777}
-.pq{text-align:right;margin:0 0 14px}.pq span{display:inline-block;border:1.5px dashed #bbb;border-radius:18px;padding:6px 14px}
-.pa{margin:0 0 10px}.pa b{font-weight:650}.src{display:inline-block;font-size:11px;color:#666;background:#ececea;border-radius:999px;padding:1px 8px;vertical-align:1px}
-.po{margin:4px 0 0;color:#888;font-size:13px;font-style:italic}
-.proof figcaption{margin-top:12px;font-size:14px}
+.hero-g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center}
+.proof{margin:0}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.06);border:1px solid var(--ln);border-radius:999px;padding:4px;margin:0 0 14px}
+.seg button{position:relative;z-index:1;display:flex;gap:8px;justify-content:center;align-items:baseline;background:none;border:0;color:var(--mu);padding:9px 10px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px;transition:color .3s}
+.seg button b{font-weight:600}.seg button span{font-size:12px;opacity:.8}
+.seg button.on{color:#0b0f14}
+.seg-i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--lime);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.seg[data-k=a] .seg-i{transform:translateX(100%)}
+.seg[data-k=b] .seg-i{background:#e8e8e3}
+.gpt{background:#fff;color:#0d0d0d;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06);font:400 14px/1.55 ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+.gpt-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid #ececec}
+.gpt-logo{font-weight:600;font-size:16px}.gpt-temp{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#5d5d5d}
+.gpt-body{padding:20px 22px 22px}
+.gpt-q{display:flex;justify-content:flex-end;margin-bottom:18px}.gpt-q span{border:1.5px dashed #c8c8c8;border-radius:22px;padding:8px 16px}
+.gpt-stack{display:grid}.gpt-a{grid-area:1/1;transition:opacity .45s,transform .45s}.gpt-a[hidden]{display:block;visibility:hidden;opacity:0;transform:translateY(8px)}
+.gpt-a p{margin:0 0 12px}.gpt-a p:last-child{margin:0}.gpt-a b{font-weight:600}.gpt-a .u{text-decoration:underline dotted #999;text-underline-offset:4px}
+.gpt-a .li{display:grid;grid-template-columns:18px 1fr;gap:4px;margin:0 0 10px;color:#3a3a3a}.gpt-a .li b{color:#0d0d0d}
+.gpt-a .li.me{margin-left:-10px;margin-right:-10px;padding:9px 10px;border-radius:10px;background:#f2fbe0;box-shadow:inset 0 0 0 1.5px #b9e35a;color:#0d0d0d}
+.imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.imgs img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;border-radius:12px}
+.pill{display:inline-block;font-size:11.5px;color:#5d5d5d;background:#f0f0f0;border-radius:999px;padding:1px 9px;vertical-align:1px;white-space:nowrap}
+.proof figcaption{margin-top:12px;font-size:13px;color:var(--mu2)}.proof figcaption a{color:var(--mu)}
 @media(max-width:1000px){.hero-g{grid-template-columns:1fr;gap:40px}}
 .note{margin:28px 0 0;font-size:13px;color:var(--mu2);max-width:640px}
 @media(max-width:860px){.stats{grid-template-columns:1fr}}
@@ -154,6 +184,21 @@ const Sec = ({ s }: any) => s;
 @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
 <script>
+  const pr = document.getElementById('proof');
+  if (pr) {
+    const seg = pr.querySelector<HTMLElement>('.seg')!; const tabs = [...seg.querySelectorAll<HTMLButtonElement>('button')];
+    const ans = [...pr.querySelectorAll<HTMLElement>('.gpt-a')];
+    let k = 'b'; let auto: number | undefined;
+    const set = (n: string) => { k = n; seg.dataset.k = n; tabs.forEach(t => { const on = t.dataset.k === n; t.classList.toggle('on', on); t.setAttribute('aria-selected', String(on)); }); ans.forEach(a => a.hidden = a.dataset.k !== n); };
+    set('b');
+    tabs.forEach(t => t.addEventListener('click', () => { clearInterval(auto); set(t.dataset.k!); }));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const start = () => { auto = window.setInterval(() => set(k === 'b' ? 'a' : 'b'), 3400); };
+      const io = new IntersectionObserver(es => { es.forEach(e => { clearInterval(auto); if (e.isIntersecting) start(); }); });
+      io.observe(pr);
+    } else set('a');
+  }
+
   const d = document.getElementById('demo') as HTMLElement | null;
   if (d) {
     let mode = 'b'; let timer = 0;
