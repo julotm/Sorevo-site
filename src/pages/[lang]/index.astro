@@ -1,11 +1,12 @@
 ---
+import { WA_ICON, WA_LABEL, WA_TEL, WA_URL } from '../../whatsapp';
 import Base from '../../layouts/Base.astro';
 import { t, langs, slugs, wiz, type Lang } from '../../i18n/content';
 export function getStaticPaths() { return langs.map(lang => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
 const c = t[lang]; const w = wiz[lang]; const L = `/${lang}`; const base = 'https://sorevo.eu';
 const jsonld = [
-  { '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': `${base}/#org`, name: 'Sorevo', url: `${base}/${lang}/`, logo: `${base}/favicon.svg`, image: `${base}/og.png`, email: 'contact@sorevo.eu', sameAs: ['https://www.linkedin.com/company/sorevo-eu/', 'https://clutch.co/profile/sorevo'], description: c.desc, founder: { '@type': 'Person', name: 'Jules Tommy Martin', sameAs: ['https://www.linkedin.com/in/jules-tommy-martin'] }, areaServed: { '@type': 'City', name: 'Barcelona' }, knowsLanguage: ['fr', 'en', 'es'], serviceType: 'Generative Engine Optimization (GEO/AEO)', priceRange: '€', makesOffer: [{ '@type': 'Offer', name: 'GEO / AI visibility audit and optimisation (package)', description: c.offer.includes.join(' · '), price: '490', priceCurrency: 'EUR', url: `${base}/${lang}/#offre` }, { '@type': 'Offer', name: 'Monthly AI visibility follow-up', description: c.offer.follow.items.join(' · '), priceCurrency: 'EUR', priceSpecification: { '@type': 'UnitPriceSpecification', price: '99', priceCurrency: 'EUR', unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } }, url: `${base}/${lang}/#offre` }] },
+  { '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': `${base}/#org`, name: 'Sorevo', url: `${base}/${lang}/`, logo: `${base}/favicon.svg`, image: `${base}/og.png`, email: 'contact@sorevo.eu', telephone: WA_TEL, sameAs: ['https://www.linkedin.com/company/sorevo-eu/', 'https://clutch.co/profile/sorevo'], description: c.desc, founder: { '@type': 'Person', name: 'Jules Tommy Martin', sameAs: ['https://www.linkedin.com/in/jules-tommy-martin'] }, areaServed: { '@type': 'City', name: 'Barcelona' }, knowsLanguage: ['fr', 'en', 'es'], serviceType: 'Generative Engine Optimization (GEO/AEO)', priceRange: '€', makesOffer: [{ '@type': 'Offer', name: 'GEO / AI visibility audit and optimisation (package)', description: c.offer.includes.join(' · '), price: '490', priceCurrency: 'EUR', url: `${base}/${lang}/#offre` }, { '@type': 'Offer', name: 'Monthly AI visibility follow-up', description: c.offer.follow.items.join(' · '), priceCurrency: 'EUR', priceSpecification: { '@type': 'UnitPriceSpecification', price: '99', priceCurrency: 'EUR', unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } }, url: `${base}/${lang}/#offre` }] },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faqPage.items.slice(0, 4).map((i: any) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) },
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sorevo', url: `${base}/${lang}/`, inLanguage: lang }
 ];
@@ -63,7 +64,7 @@ const Sec = ({ s }: any) => s;
   <img class="me-ph" src="/jules.jpg" alt={c.me.alt} width="640" height="800" loading="lazy" />
   <div><p class="mono kick">{c.me.kicker}</p><h2 class="me-n">{c.me.name}</h2>
   {c.me.p.map((t: string) => <p class="me-p">{t}</p>)}
-  <div class="row"><a class="lnk" href="https://www.linkedin.com/in/jules-tommy-martin" rel="me noopener" target="_blank">{c.me.li} →</a><a class="btn" href="#audit">{c.me.cta}</a></div>
+  <div class="row"><a class="lnk" href="https://www.linkedin.com/in/jules-tommy-martin" rel="me noopener" target="_blank">{c.me.li} →</a><a class="lnk wa" href={WA_URL} rel="noopener" target="_blank"><Fragment set:html={WA_ICON} />{c.me.wa}</a><a class="btn" href="#audit">{c.me.cta}</a></div>
   <div class="mytest"><p class="lab">{c.me.testH}</p><span class="big">{c.me.testV}</span><p>{c.me.testD}</p></div>
   </div></div></div></section>
 
@@ -129,7 +130,7 @@ const Sec = ({ s }: any) => s;
     <label class="chk"><input type="checkbox" name="consent" required /><span>{c.contact.consent}</span></label>
     <div><button class="btn" type="submit">{c.contact.submit}</button></div>
     <p class="msg" id="cmsg" role="status" tabindex="-1"></p>
-    <p class="mu" style="margin:0;font-size:15px">{c.contact.or} <a href="mailto:contact@sorevo.eu">contact@sorevo.eu</a></p>
+    <p class="mu" style="margin:0;font-size:15px">{c.contact.or} <a href="mailto:contact@sorevo.eu">contact@sorevo.eu</a><br />{c.contact.orWa} <a class="wa" href={WA_URL} rel="noopener" target="_blank"><Fragment set:html={WA_ICON} />{WA_LABEL}</a></p>
   </form></div></div></section>
 </Base>
 <style>
@@ -143,6 +144,7 @@ const Sec = ({ s }: any) => s;
 .by{display:inline-flex;align-items:center;gap:12px;margin-top:28px;color:var(--mu);text-decoration:none;font-size:15px}.by:hover{color:var(--tx)}.by img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid var(--ln)}
 .me{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:48px;align-items:start}
 .me-ph{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;border:1px solid var(--ln)}
+.wa{white-space:nowrap}.wa svg{vertical-align:-.25em;margin-right:8px}
 .kick{color:var(--lime);margin:0 0 8px}.me-n{margin:0 0 20px}.me-p{max-width:560px;color:var(--mu);margin:0 0 14px}
 .me .row{margin:24px 0 36px;display:flex;flex-wrap:wrap;gap:20px;align-items:center}
 .mytest{border-top:1px solid var(--ln);padding-top:24px;max-width:560px}.mytest .big{display:block;font:300 clamp(48px,6vw,80px) 'Fraunces Variable',serif;line-height:1;color:var(--tx);margin:8px 0 12px}.mytest p:last-child{color:var(--mu);margin:0}
