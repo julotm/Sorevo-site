@@ -42,9 +42,9 @@ fr: {
   head: ['Formule', 'Prix', 'Ce que vous recevez'], rows: [
    ['Mini-audit', 'Gratuit', "Un premier aperçu de votre visibilité dans les IA, envoyé par e-mail"],
    ['Pack', '490 €, une seule fois', "Audit complet sur ChatGPT, Gemini, AI Overviews et Claude, plan d'actions priorisé, contenus clés prêts à publier, re-test à 30 jours avec comparatif avant/après"],
-   ['Suivi mensuel (option)', '20 € par mois', "Nouvelle mesure chaque mois, 1 à 2 actions ou contenus, changements des IA appliqués"],
+   ['Suivi mensuel (option)', '20 € par mois', "Nous restons disponibles : petites modifications si besoin, et un coup d'œil de temps en temps à ce que les IA disent de vous"],
    ["Suivi, 12 mois payés d'avance", '200 €', '2 mois offerts'] ],
-  note: "490 € est un prix de lancement réservé aux 3 premiers clients. TVA non applicable, art. 293 B du CGI. Le suivi commence après le mois du pack et il est sans engagement.",
+  note: "490 € est un prix de lancement réservé aux 3 premiers clients. TVA non applicable, art. 293 B du CGI. Le suivi commence après le mois du pack et il est sans engagement. Un nouvel audit ou de nouveaux contenus font l'objet d'un devis à part.",
   faqH: 'Questions sur les prix', faq: [
    { q: 'Y a-t-il un abonnement obligatoire ?', a: "Non. Le pack est payé une fois et se suffit à lui-même. Le suivi à 20 € par mois est une option, sans engagement." },
    { q: 'Le mini-audit est-il vraiment gratuit ?', a: "Oui, et il ne vous engage à rien." },
@@ -86,9 +86,9 @@ en: {
   head: ['Option', 'Price', 'What you get'], rows: [
    ['Mini-audit', 'Free', 'A first look at your visibility in AI answers, sent by email'],
    ['Package', '490 €, one-off', 'Full audit on ChatGPT, Gemini, AI Overviews and Claude, prioritised action plan, key content ready to publish, 30-day re-test with a before/after comparison'],
-   ['Monthly follow-up (optional)', '20 € per month', 'A new measurement every month, 1 to 2 actions or pieces of content, AI changes applied'],
+   ['Monthly follow-up (optional)', '20 € per month', 'We stay available: small changes when needed, and a look from time to time at what AI says about you'],
    ['Follow-up, 12 months upfront', '200 €', '2 months free'] ],
-  note: '490 € is a launch price for the first 3 clients only. VAT not applicable (art. 293 B of the French tax code). The follow-up starts after the package month and has no commitment.',
+  note: '490 € is a launch price for the first 3 clients only. VAT not applicable (art. 293 B of the French tax code). The follow-up starts after the package month and has no commitment. A new audit or new content is quoted separately.',
   faqH: 'Questions about pricing', faq: [
    { q: 'Is there a mandatory subscription?', a: 'No. The package is paid once and stands on its own. The 20 € per month follow-up is optional, with no commitment.' },
    { q: 'Is the mini-audit really free?', a: 'Yes, and it does not commit you to anything.' },
@@ -130,9 +130,9 @@ es: {
   head: ['Fórmula', 'Precio', 'Lo que recibe'], rows: [
    ['Mini-auditoría', 'Gratis', 'Una primera visión de su visibilidad en las IA, enviada por correo'],
    ['Paquete', '490 €, una sola vez', 'Auditoría completa en ChatGPT, Gemini, AI Overviews y Claude, plan de acciones priorizado, contenidos clave listos para publicar y re-test a 30 días con comparativa antes/después'],
-   ['Seguimiento mensual (opcional)', '20 € al mes', 'Una nueva medición cada mes, 1 a 2 acciones o contenidos y los cambios de las IA aplicados'],
+   ['Seguimiento mensual (opcional)', '20 € al mes', 'Seguimos disponibles: pequeños cambios si hace falta y un vistazo de vez en cuando a lo que las IA dicen de usted'],
    ['Seguimiento, 12 meses por adelantado', '200 €', '2 meses gratis'] ],
-  note: '490 € es un precio de lanzamiento reservado a los 3 primeros clientes. IVA no aplicable (art. 293 B del código fiscal francés). El seguimiento empieza después del mes del paquete y no tiene compromiso.',
+  note: '490 € es un precio de lanzamiento reservado a los 3 primeros clientes. IVA no aplicable (art. 293 B del código fiscal francés). El seguimiento empieza después del mes del paquete y no tiene compromiso. Una nueva auditoría o nuevos contenidos se presupuestan aparte.',
   faqH: 'Preguntas sobre los precios', faq: [
    { q: '¿Hay una suscripción obligatoria?', a: 'No. El paquete se paga una vez y funciona por sí solo. El seguimiento de 20 € al mes es opcional y sin compromiso.' },
    { q: '¿La mini-auditoría es realmente gratis?', a: 'Sí, y no le compromete a nada.' },
