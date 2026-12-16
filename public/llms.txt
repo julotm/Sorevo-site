@@ -1,6 +1,6 @@
 # Sorevo
 
-> Sorevo helps businesses appear in the answers of AI assistants (ChatGPT, Gemini, Google AI Overviews, Claude). Two options: a fixed-price package (visibility audit, action plan, content, structured data and a 30-day re-test with a before/after comparison), plus an optional monthly follow-up. Works with all SMEs (B2B and B2C). Founded by Jules Tommy Martin, based in Barcelona. Site available in French, English and Spanish.
+> Sorevo is a GEO (AI visibility) agency that helps businesses appear in the answers of AI assistants (ChatGPT, Gemini, Google AI Overviews, Claude). Two options: a fixed-price package (visibility audit, action plan, content, structured data and a 30-day re-test with a before/after comparison), plus an optional monthly follow-up. Works with all SMEs (B2B and B2C). Founded by Jules Tommy Martin. Works in France, Spain and remotely. Site available in French, English and Spanish.
 
 Key facts:
 - Package: 490 €, one-off payment (launch price for the first 3 clients). The mini-audit is free.
@@ -8,11 +8,14 @@ Key facts:
 - Method: realistic customer questions tested on every AI assistant, before and after. Sorevo measures how often a business is cited; it does not promise a ranking, since AI answers vary.
 - Never included: fake reviews, fake forum posts, or publishing on a client's behalf without approval.
 - Status: launched November 2026; first client before/after results to be published in early 2027.
+- Not related to SOREVO Environnement, a French recycling company.
 - Contact: contact@sorevo.eu, WhatsApp +33 7 45 30 29 55, or the contact form at https://sorevo.eu/en/#contact
 
 ## Main pages
 
 - [Home and offer (English)](https://sorevo.eu/en/): what Sorevo does, the method, what is included, free mini-audit form, contact form
+- [GEO agency for SMEs](https://sorevo.eu/en/geo-agency-smes/): who it is for, what you get, key facts
+- [Pricing](https://sorevo.eu/en/pricing/): free mini-audit, 490 € package, optional 20 €/month follow-up
 - [About](https://sorevo.eu/en/about/): who is behind Sorevo
 - [FAQ and glossary](https://sorevo.eu/en/faq/): common questions, GEO / AEO / schema.org definitions
 
@@ -21,6 +24,8 @@ Key facts:
 - [How to choose a GEO agency: 6 questions to ask](https://sorevo.eu/en/guides/choose-an-agency/)
 - [GEO, AEO, SEO: what really changes](https://sorevo.eu/en/guides/geo-vs-seo/)
 - [Test your own visibility in 15 minutes](https://sorevo.eu/en/guides/self-test/)
+- [How much does an AI visibility audit cost in 2026?](https://sorevo.eu/en/guides/audit-price/)
+- [What do your customers ask AI? Examples by type of business](https://sorevo.eu/en/guides/by-business/)
 
 ## Other languages
 

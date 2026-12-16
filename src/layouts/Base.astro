@@ -7,10 +7,12 @@ import '@fontsource/hanken-grotesk/600.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import { t, langs, type Lang } from '../i18n/content';
+import { PAGES, pages } from '../i18n/pages';
 import heroFont from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
-const { lang, path = '', title, desc, jsonld = [], og = 'website' } = Astro.props as { lang: Lang; path?: string; title: string; desc: string; jsonld?: object[]; og?: string };
+const { lang, path = '', paths, title, desc, jsonld = [], og = 'website' } = Astro.props as { lang: Lang; path?: string; paths?: Record<string, string>; title: string; desc: string; jsonld?: object[]; og?: string };
 const base = 'https://sorevo.eu';
-const c = t[lang];
+const c = t[lang]; const f = pages[lang].foot;
+const at = (l: string) => paths?.[l] ?? path;
 const logo = `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M25 7H13.5A4.5 4.5 0 0 0 13.5 16H18.5A4.5 4.5 0 0 1 18.5 25H7" fill="none" stroke="#C6F24E" stroke-width="3.2"/></svg>`;
 const L = `/${lang}`;
 ---
@@ -20,8 +22,8 @@ const L = `/${lang}`;
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>{title}</title><meta name="description" content={desc} />
 <link rel="canonical" href={`${base}/${lang}/${path}`} />
-{langs.map(l => <link rel="alternate" hreflang={l} href={`${base}/${l}/${path}`} />)}
-<link rel="alternate" hreflang="x-default" href={`${base}/fr/${path}`} />
+{langs.map(l => <link rel="alternate" hreflang={l} href={`${base}/${l}/${at(l)}`} />)}
+<link rel="alternate" hreflang="x-default" href={`${base}/fr/${at('fr')}`} />
 <meta property="og:title" content={title} /><meta property="og:description" content={desc} /><meta property="og:type" content={og} /><meta property="og:url" content={`${base}/${lang}/${path}`} /><meta property="og:site_name" content="Sorevo" /><meta property="og:locale" content={c.locale} />
 <meta property="og:image" content={`${base}/og.png`} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={`${base}/og.png`} />
 <meta name="theme-color" content="#0B0F14" />
@@ -36,15 +38,15 @@ const L = `/${lang}`;
   <button class="menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">Menu</button>
   <nav class="links" id="site-menu" popover="auto" aria-label="Principal">
     <a href={`${L}/#offre`}>{c.nav.offer}</a><a href={`${L}/#methode`}>{c.nav.method}</a><a href={`${L}/guides/`}>{c.nav.guides}</a><a href={`${L}/about/`}>{c.nav.about}</a><a href={`${L}/faq/`}>{c.nav.faq}</a><a href={`${L}/#contact`}>{c.nav.contact}</a>
-    <span class="mlangs">{langs.map(l => <a href={`/${l}/${path}`} class={l === lang ? 'on' : ''} hreflang={l} lang={l}>{l.toUpperCase()}</a>)}</span>
+    <span class="mlangs">{langs.map(l => <a href={`/${l}/${at(l)}`} class={l === lang ? 'on' : ''} hreflang={l} lang={l}>{l.toUpperCase()}</a>)}</span>
   </nav>
-  <div class="right"><span class="langs">{langs.map((l, i) => <><a href={`/${l}/${path}`} class={l === lang ? 'on' : ''} hreflang={l}>{l.toUpperCase()}</a>{i < 2 && <i>/</i>}</>)}</span><a class="cta-s" href={`${L}/#audit`}>{c.nav.cta} →</a></div>
+  <div class="right"><span class="langs">{langs.map((l, i) => <><a href={`/${l}/${at(l)}`} class={l === lang ? 'on' : ''} hreflang={l}>{l.toUpperCase()}</a>{i < 2 && <i>/</i>}</>)}</span><a class="cta-s" href={`${L}/#audit`}>{c.nav.cta} →</a></div>
 </div></header>
 <main id="main" tabindex="-1"><slot /></main>
 <footer class="foot"><div class="wrap fgrid">
   <div><a class="brand" href={`${L}/`} set:html={`${logo}<span>Sorevo</span>`} /><p class="mu">{c.footer.tag}</p></div>
-  <div><p class="mono">{c.footer.nav}</p><a href={`${L}/#offre`}>{c.nav.offer}</a><a href={`${L}/guides/`}>{c.nav.guides}</a><a href={`${L}/about/`}>{c.nav.about}</a><a href={`${L}/faq/`}>{c.nav.faq}</a><a href={`${L}/#contact`}>{c.nav.contact}</a></div>
-  <div><p class="mono">{c.footer.lang}</p>{langs.map(l => <a href={`/${l}/${path}`} hreflang={l}>{l.toUpperCase()}</a>)}</div>
+  <div><p class="mono">{c.footer.nav}</p><a href={`${L}/${PAGES.agency[lang]}/`}>{f.agency}</a><a href={`${L}/${PAGES.pricing[lang]}/`}>{f.pricing}</a><a href={`${L}/#offre`}>{c.nav.offer}</a><a href={`${L}/guides/`}>{c.nav.guides}</a><a href={`${L}/about/`}>{c.nav.about}</a><a href={`${L}/faq/`}>{c.nav.faq}</a><a href={`${L}/#contact`}>{c.nav.contact}</a></div>
+  <div><p class="mono">{c.footer.lang}</p>{langs.map(l => <a href={`/${l}/${at(l)}`} hreflang={l}>{l.toUpperCase()}</a>)}</div>
   <div class="fine"><a href={`${L}/legal/`}>{c.footer.legal}</a><a href={`${L}/privacy/`}>{c.footer.privacy}</a><span>© {new Date().getFullYear()} Sorevo. {c.footer.rights}</span></div>
 </div></footer>
 <style is:global>

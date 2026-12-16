@@ -3,10 +3,15 @@ import Base from '../../../layouts/Base.astro';
 import { t, langs, slugs, DATE, type Lang } from '../../../i18n/content';
 export function getStaticPaths() { return langs.flatMap(lang => slugs.map(slug => ({ params: { lang, slug } }))); }
 const lang = Astro.params.lang as Lang; const slug = Astro.params.slug as string; const c = t[lang]; const g = c.guides[slug];
-const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: g.t, description: g.d, inLanguage: lang, datePublished: DATE, dateModified: DATE, author: { '@type': 'Person', name: 'Jules Tommy Martin', sameAs: ['https://www.linkedin.com/in/jules-tommy-martin'] }, publisher: { '@type': 'Organization', name: 'Sorevo' }, mainEntityOfPage: `https://sorevo.eu/${lang}/guides/${slug}/` }];
+const date = g.date ?? DATE;
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: g.t, description: g.d, inLanguage: lang, datePublished: date, dateModified: date, author: { '@type': 'Person', name: 'Jules Tommy Martin', sameAs: ['https://www.linkedin.com/in/jules-tommy-martin'] }, publisher: { '@type': 'Organization', name: 'Sorevo' }, mainEntityOfPage: `https://sorevo.eu/${lang}/guides/${slug}/` }];
 ---
 <Base lang={lang} path={`guides/${slug}/`} title={`${g.t} · Sorevo`} desc={g.d} jsonld={jsonld} og="article">
-<article class="page"><div class="wrap art"><p class="mono">{c.guidesPage.by} · {c.guidesPage.updated} {DATE}</p><h1 style="margin:16px 0 36px;font-size:clamp(36px,5vw,64px)">{g.t}</h1>
-{g.body.map((p: string) => <p>{p}</p>)}
+<article class="page"><div class="wrap art"><p class="mono">{c.guidesPage.by} · {c.guidesPage.updated} {date}</p><h1 style="margin:16px 0 36px;font-size:clamp(36px,5vw,64px)">{g.t}</h1>
+{g.body.map((b: any) => typeof b === 'string' ? <p>{b}</p> : b.h ? <h2>{b.h}</h2> : b.ul ? <ul>{b.ul.map((x: string) => <li>{x}</li>)}</ul> : <div class="tw"><table><thead><tr>{b.table.head.map((x: string) => <th scope="col">{x}</th>)}</tr></thead><tbody>{b.table.rows.map((r: string[]) => <tr>{r.map((x, i) => i ? <td>{x}</td> : <th scope="row">{x}</th>)}</tr>)}</tbody></table></div>)}
 <p style="margin-top:40px"><a class="btn" href={`/${lang}/#audit`}>{c.nav.cta} →</a> &nbsp; <a class="lnk" href={`/${lang}/guides/`}>{c.guidesPage.back}</a></p></div></article>
 </Base>
+<style>
+.art h2{font-size:30px;margin:44px 0 14px}.art ul{margin:0 0 1.1em;padding-left:22px}.art li{margin:8px 0}
+.tw{overflow-x:auto;margin:0 0 1.4em}table{width:100%;border-collapse:collapse;text-align:left;font-size:16px}th,td{padding:12px 16px 12px 0;border-top:1px solid var(--ln);font-weight:400}thead th{border:0;color:var(--mu2);font:500 12px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em}tbody th{color:var(--lime)}
+</style>

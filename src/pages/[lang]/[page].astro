@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, langs, type Lang } from '../../i18n/content';
+import { PAGES, pages, type PageKey } from '../../i18n/pages';
+import { BASE, ORG } from '../../org';
+export function getStaticPaths() { return langs.flatMap(lang => (Object.keys(PAGES) as PageKey[]).map(key => ({ params: { lang, page: PAGES[key][lang] }, props: { key } }))); }
+const lang = Astro.params.lang as Lang; const { key } = Astro.props as { key: PageKey };
+const c = t[lang]; const p = pages[lang][key]; const L = `/${lang}`; const url = `${BASE}/${lang}/${PAGES[key][lang]}/`;
+const paths = Object.fromEntries(langs.map(l => [l, `${PAGES[key][l]}/`]));
+const offers = [
+  { '@type': 'Offer', name: pages[lang].pricing.rows[1][0], price: '490', priceCurrency: 'EUR', url },
+  { '@type': 'Offer', name: c.offer.follow.h, priceSpecification: { '@type': 'UnitPriceSpecification', price: '20', priceCurrency: 'EUR', unitCode: 'MON' }, url },
+];
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: p.title.replace(' · Sorevo', ''), description: p.desc, url, serviceType: 'Generative Engine Optimization (GEO/AEO)', areaServed: [{ '@type': 'Country', name: 'France' }, { '@type': 'Country', name: 'Spain' }], provider: { ...ORG, url: `${BASE}/${lang}/` }, offers },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map((i: any) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Sorevo', item: `${BASE}/${lang}/` }, { '@type': 'ListItem', position: 2, name: p.h1, item: url }] },
+];
+const guides = key === 'agency' ? ['choose-an-agency', 'audit-price', 'by-business'] : ['audit-price', 'choose-an-agency'];
+const other: PageKey = key === 'agency' ? 'pricing' : 'agency';
+---
+<Base lang={lang} path={paths[lang]} paths={paths} title={p.title} desc={p.desc} jsonld={jsonld}>
+<section class="page"><div class="wrap"><p class="mono">Sorevo</p><h1 class="ph">{p.h1}</h1><p class="lead">{p.lead}</p>
+<p class="row act"><a class="btn" href={`${L}/#audit`}>{c.hero.cta1}</a><a class="lnk" href={`${L}/${PAGES[other][lang]}/`}>{pages[lang].foot[other]} →</a></p>
+{key === 'agency' && <>
+<h2 class="lab sm">{p.factsH}</h2>
+<dl class="facts">{p.facts.map((f: string[]) => <div><dt>{f[0]}</dt><dd>{f[1]}</dd></div>)}</dl>
+{p.blocks.map((b: any) => <div class="blk"><h2>{b.h}</h2>{b.p?.map((x: string) => <p>{x}</p>)}{(b.ul || b.list) && <ul class={b.no ? 'ticks no' : 'ticks'}>{(b.list ? c.offer.includes : b.ul).map((x: string) => <li>{x}</li>)}</ul>}</div>)}
+</>}
+{key === 'pricing' && <>
+<table class="tb"><thead><tr>{p.head.map((h: string) => <th scope="col">{h}</th>)}</tr></thead><tbody>{p.rows.map((r: string[]) => <tr><th scope="row">{r[0]}</th><td class="pr">{r[1]}</td><td>{r[2]}</td></tr>)}</tbody></table>
+<p class="nt">{p.note}</p>
+</>}
+<div class="blk"><h2>{p.faqH}</h2>{p.faq.map((i: any) => <details><summary>{i.q}</summary><p>{i.a}</p></details>)}</div>
+<div class="blk"><h2>{p.more}</h2>{guides.map(s => <p><a class="lnk" href={`${L}/guides/${s}/`}>{c.guides[s].t} →</a></p>)}</div>
+</div></section>
+</Base>
+<style>
+.ph{margin-top:16px;max-width:16ch}.act{margin:32px 0 64px}.sm{margin:0 0 12px}
+.facts{margin:0;max-width:860px}.facts div{display:grid;grid-template-columns:160px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--ln)}.facts dt{color:var(--lime);font:400 20px 'Fraunces Variable',serif}.facts dd{margin:0;color:var(--mu)}
+.blk{margin-top:72px;max-width:760px}.blk h2{font-size:clamp(28px,3.6vw,44px);margin-bottom:20px}.blk>p{color:var(--mu);margin:0 0 1em}.blk .ticks{margin:0}.blk .lnk{color:var(--tx)}
+.tb{width:100%;max-width:960px;border-collapse:collapse;text-align:left}.tb th,.tb td{padding:20px 20px 20px 0;border-top:1px solid var(--ln);vertical-align:top;font-weight:400}.tb thead th{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mu2);border:0;padding-bottom:12px}.tb tbody th{font:400 22px/1.2 'Fraunces Variable',serif;width:26%}.tb td{color:var(--mu)}.tb .pr{color:var(--lime);width:22%}
+.nt{font-size:14px;color:var(--mu2);max-width:760px;margin-top:24px}
+@media(max-width:700px){.facts div{grid-template-columns:1fr;gap:4px}.tb thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.tb tr{display:block;border-top:1px solid var(--ln);padding:18px 0}.tb th,.tb td,.tb tbody th,.tb .pr{display:block;width:auto;border:0;padding:3px 0}}
+</style>

@@ -1,16 +1,17 @@
 export const langs = ['fr', 'en', 'es'] as const;
 export type Lang = (typeof langs)[number];
-export const slugs = ['choose-an-agency', 'geo-vs-seo', 'self-test'] as const;
+import { newGuides } from './pages';
+export const slugs = ['choose-an-agency', 'geo-vs-seo', 'self-test', 'audit-price', 'by-business'] as const;
 export const PRICE = '490 €';
 export const SUIVI = '20 €';
 export const DATE = '2026-11-24';
 export const t: Record<Lang, any> = {
 fr: {
  htmlLang: 'fr', locale: 'fr_FR',
- title: "Sorevo · Tout le monde demande à l'IA. Soyez dans la réponse.",
- desc: "Sorevo aide les entreprises à apparaître dans les réponses de ChatGPT, Gemini, AI Overviews et Claude : audit, contenus, données structurées, re-test à 30 jours.",
+ title: "Sorevo · Agence GEO pour PME, visibilité dans les IA",
+ desc: "Agence GEO, Sorevo aide les PME à apparaître dans les réponses de ChatGPT, Gemini, AI Overviews et Claude : audit, contenus, re-test à 30 jours.",
  nav: { offer: 'Offre', method: 'Méthode', guides: 'Guides', about: 'À propos', faq: 'FAQ', contact: 'Contact', cta: 'Audit gratuit' },
- hero: { label: 'VISIBILITÉ DANS LES IA', proof: { tabB: 'Avant', tabA: 'Après', bd: '30 nov. 2026', ad: '12 déc. 2026', note: 'Vraies réponses de ChatGPT (chat temporaire), recopiées mot pour mot.', see: 'Captures :', seeB: 'avant', seeA: 'après', aria: 'Réponse de ChatGPT à « What is Sorevo ? »' }, by: 'Par Jules, fondateur · Barcelone', a: "Tout le monde demande à l'IA. Soyez ", b: 'dans la réponse', c: '.', sub: "Vos futurs clients demandent déjà à une IA qui choisir. Nous mesurons où vous en êtes, corrigeons ce qui vous rend invisible, puis refaisons exactement les mêmes tests 30 jours plus tard.", cta1: 'Recevoir mon mini-audit gratuit', cta2: "Voir l'offre", disc: 'Aucune garantie de résultat : les réponses des IA varient. Nous mesurons avant et après.', engines: 'Nous testons sur' },
+ hero: { label: 'AGENCE GEO POUR PME', proof: { tabB: 'Avant', tabA: 'Après', bd: '30 nov. 2026', ad: '12 déc. 2026', note: 'Vraies réponses de ChatGPT (chat temporaire), recopiées mot pour mot.', see: 'Captures :', seeB: 'avant', seeA: 'après', aria: 'Réponse de ChatGPT à « What is Sorevo ? »' }, by: 'Par Jules, fondateur', a: "Tout le monde demande à l'IA. Soyez ", b: 'dans la réponse', c: '.', sub: "Vos futurs clients demandent déjà à une IA qui choisir. Nous mesurons où vous en êtes, corrigeons ce qui vous rend invisible, puis refaisons exactement les mêmes tests 30 jours plus tard.", cta1: 'Recevoir mon mini-audit gratuit', cta2: "Voir l'offre", disc: 'Aucune garantie de résultat : les réponses des IA varient. Nous mesurons avant et après.', engines: 'Nous testons sur' },
  s1: { n: '01', label: 'Un cas réel', h2: "Ce que les IA répondent vraiment", stats: [
   { v: '×3', d: "Deux entreprises de jardinage près de Versailles, même note de 5/5 sur Google. Quand on demande aux IA un jardinier dans le coin, l'une est recommandée 3 fois plus souvent que l'autre." } ],
   more: ["Et la moins citée arrive 1re sur certaines questions, mais reste invisible sur la plupart des autres.", "Ce n'est pas la qualité du travail qui fait la différence. C'est ce que les IA trouvent sur vous, et ce qu'elles en comprennent."],
@@ -44,7 +45,7 @@ fr: {
  footer: { privacy: 'Confidentialité', legal: 'Mentions légales', tag: "Tout le monde demande à l'IA. Soyez dans la réponse.", rights: 'Tous droits réservés.', nav: 'Navigation', lang: 'Langues' },
  guidesPage: { h1: 'Guides', d: "Des explications simples, sans jargon, pour comprendre la visibilité dans les IA.", read: 'Lire', updated: 'Mis à jour le', by: 'Par Jules Tommy Martin', back: 'Tous les guides' },
  about: { title: 'À propos · Sorevo', h1: 'À propos', lead: "Sorevo aide les entreprises à être comprises, et citées, par les assistants IA.", blocks: [
-  { t: 'Qui', d: "Sorevo est lancé par Jules Tommy Martin, étudiant en gestion à Esade (Barcelone), français, qui travaille en français, anglais et espagnol. Sorevo (sorevo.eu) est un service de visibilité dans les IA pour PME, basé à Barcelone. Aucun lien avec SOREVO Environnement, entreprise de recyclage." },
+  { t: 'Qui', d: "Sorevo est lancé par Jules Tommy Martin, étudiant en gestion à Esade (Barcelone), français, qui travaille en français, anglais et espagnol. Sorevo (sorevo.eu) est un service de visibilité dans les IA pour PME, en France, en Espagne et à distance. Aucun lien avec SOREVO Environnement, entreprise de recyclage." },
   { t: 'Pourquoi', d: "Quand un client demande à une IA qui choisir, la réponse dépend de ce que l'IA a pu comprendre de votre entreprise. Beaucoup de PME n'ont jamais vérifié ce que ces outils disent d'elles." },
   { t: 'Comment nous travaillons', d: "Nous mesurons d'abord, nous agissons ensuite, nous mesurons à nouveau. Nous écrivons ce qui est inclus et ce qui ne l'est pas. Nous ne fabriquons ni faux avis ni faux messages." },
   { t: 'Où nous en sommes', d: "Sorevo démarre. Nos premiers clients sont accompagnés depuis novembre 2026 ; leurs résultats avant/après seront publiés début 2027." } ] },
@@ -106,10 +107,10 @@ fr: {
 },
 en: {
  htmlLang: 'en', locale: 'en_GB',
- title: 'Sorevo · Everyone asks AI. Be in the answer.',
- desc: 'Sorevo helps businesses appear in ChatGPT, Gemini, AI Overviews and Claude answers: audit, content, structured data, 30-day re-test.',
+ title: 'Sorevo · GEO agency for SMEs, AI visibility',
+ desc: 'A GEO agency, Sorevo helps SMEs appear in ChatGPT, Gemini, AI Overviews and Claude answers: audit, content, 30-day re-test.',
  nav: { offer: 'Offer', method: 'Method', guides: 'Guides', about: 'About', faq: 'FAQ', contact: 'Contact', cta: 'Free audit' },
- hero: { label: 'AI VISIBILITY', proof: { tabB: 'Before', tabA: 'After', bd: '30 Nov 2026', ad: '12 Dec 2026', note: 'Real ChatGPT answers (temporary chat), copied word for word.', see: 'Screenshots:', seeB: 'before', seeA: 'after', aria: 'ChatGPT answer to “What is Sorevo?”' }, by: 'By Jules, founder · Barcelona', a: 'Everyone asks AI. Be ', b: 'in the answer', c: '.', sub: 'Your future customers already ask an AI who to pick. We measure where you stand, fix what makes you invisible, then rerun the exact same tests 30 days later.', cta1: 'Get my free mini-audit', cta2: 'See the offer', disc: 'No guarantee of results: AI answers vary. We measure before and after.', engines: 'We test on' },
+ hero: { label: 'GEO AGENCY FOR SMEs', proof: { tabB: 'Before', tabA: 'After', bd: '30 Nov 2026', ad: '12 Dec 2026', note: 'Real ChatGPT answers (temporary chat), copied word for word.', see: 'Screenshots:', seeB: 'before', seeA: 'after', aria: 'ChatGPT answer to “What is Sorevo?”' }, by: 'By Jules, founder', a: 'Everyone asks AI. Be ', b: 'in the answer', c: '.', sub: 'Your future customers already ask an AI who to pick. We measure where you stand, fix what makes you invisible, then rerun the exact same tests 30 days later.', cta1: 'Get my free mini-audit', cta2: 'See the offer', disc: 'No guarantee of results: AI answers vary. We measure before and after.', engines: 'We test on' },
  s1: { n: '01', label: 'A real case', h2: 'What AI actually answers', stats: [
   { v: '×3', d: 'Two gardening companies near Versailles, both rated 5/5 on Google. When people ask AI for a gardener in the area, one is recommended 3 times more often than the other.' } ],
   more: ['And the less-cited one comes 1st on some questions, but stays invisible on most of the others.', "It's not the quality of the work that makes the difference. It's what AI finds about you, and what it understands from it."],
@@ -143,7 +144,7 @@ en: {
  footer: { privacy: 'Privacy', legal: 'Legal notice', tag: 'Everyone asks AI. Be in the answer.', rights: 'All rights reserved.', nav: 'Navigation', lang: 'Languages' },
  guidesPage: { h1: 'Guides', d: 'Plain explanations, no jargon, to understand AI visibility.', read: 'Read', updated: 'Updated', by: 'By Jules Tommy Martin', back: 'All guides' },
  about: { title: 'About · Sorevo', h1: 'About', lead: 'Sorevo helps businesses get understood, and cited, by AI assistants.', blocks: [
-  { t: 'Who', d: 'Sorevo is started by Jules Tommy Martin, a French business student at Esade (Barcelona), working in French, English and Spanish. Sorevo (sorevo.eu) is an AI visibility service for small businesses, based in Barcelona. Not related to SOREVO Environnement, a recycling company.' },
+  { t: 'Who', d: 'Sorevo is started by Jules Tommy Martin, a French business student at Esade (Barcelona), working in French, English and Spanish. Sorevo (sorevo.eu) is an AI visibility service for small businesses, in France, Spain and remotely. Not related to SOREVO Environnement, a recycling company.' },
   { t: 'Why', d: 'When a customer asks an AI who to pick, the answer depends on what the AI could understand about your business. Many SMEs have never checked what these tools say about them.' },
   { t: 'How we work', d: 'We measure first, act second, measure again. We write down what is included and what is not. We do not manufacture fake reviews or fake messages.' },
   { t: 'Where we are', d: 'Sorevo is just starting. Our first clients have been working with us since November 2026; their before/after results will be published in early 2027.' } ] },
@@ -205,10 +206,10 @@ en: {
 },
 es: {
  htmlLang: 'es', locale: 'es_ES',
- title: 'Sorevo · Todo el mundo pregunta a la IA. Esté en la respuesta.',
- desc: 'Sorevo ayuda a las empresas a aparecer en las respuestas de ChatGPT, Gemini, AI Overviews y Claude: auditoría, contenidos, datos estructurados y re-test a 30 días.',
+ title: 'Sorevo · Agencia GEO para pymes, visibilidad en las IA',
+ desc: 'Agencia GEO, Sorevo ayuda a las pymes a aparecer en las respuestas de ChatGPT, Gemini, AI Overviews y Claude: auditoría, contenidos y re-test a 30 días.',
  nav: { offer: 'Oferta', method: 'Método', guides: 'Guías', about: 'Nosotros', faq: 'FAQ', contact: 'Contacto', cta: 'Auditoría gratis' },
- hero: { label: 'VISIBILIDAD EN LAS IA', proof: { tabB: 'Antes', tabA: 'Después', bd: '30 nov. 2026', ad: '12 dic. 2026', note: 'Respuestas reales de ChatGPT (chat temporal), copiadas palabra por palabra.', see: 'Capturas:', seeB: 'antes', seeA: 'después', aria: 'Respuesta de ChatGPT a «What is Sorevo?»' }, by: 'Por Jules, fundador · Barcelona', a: 'Todo el mundo pregunta a la IA. Esté ', b: 'en la respuesta', c: '.', sub: 'Sus futuros clientes ya preguntan a una IA a quién elegir. Medimos dónde está, corregimos lo que le hace invisible y repetimos exactamente las mismas pruebas 30 días después.', cta1: 'Recibir mi mini-auditoría gratis', cta2: 'Ver la oferta', disc: 'Sin garantía de resultados: las respuestas de las IA varían. Medimos antes y después.', engines: 'Probamos en' },
+ hero: { label: 'AGENCIA GEO PARA PYMES', proof: { tabB: 'Antes', tabA: 'Después', bd: '30 nov. 2026', ad: '12 dic. 2026', note: 'Respuestas reales de ChatGPT (chat temporal), copiadas palabra por palabra.', see: 'Capturas:', seeB: 'antes', seeA: 'después', aria: 'Respuesta de ChatGPT a «What is Sorevo?»' }, by: 'Por Jules, fundador', a: 'Todo el mundo pregunta a la IA. Esté ', b: 'en la respuesta', c: '.', sub: 'Sus futuros clientes ya preguntan a una IA a quién elegir. Medimos dónde está, corregimos lo que le hace invisible y repetimos exactamente las mismas pruebas 30 días después.', cta1: 'Recibir mi mini-auditoría gratis', cta2: 'Ver la oferta', disc: 'Sin garantía de resultados: las respuestas de las IA varían. Medimos antes y después.', engines: 'Probamos en' },
  s1: { n: '01', label: 'Un caso real', h2: 'Lo que las IA responden de verdad', stats: [
   { v: '×3', d: 'Dos empresas de jardinería cerca de Versalles, con la misma nota de 5/5 en Google. Cuando se pide a las IA un jardinero en la zona, una se recomienda 3 veces más que la otra.' } ],
   more: ['Y la menos citada sale 1.ª en algunas preguntas, pero es invisible en la mayoría de las demás.', 'No es la calidad del trabajo lo que marca la diferencia. Es lo que las IA encuentran sobre usted, y lo que entienden de ello.'],
@@ -242,7 +243,7 @@ es: {
  footer: { privacy: 'Privacidad', legal: 'Aviso legal', tag: 'Todo el mundo pregunta a la IA. Esté en la respuesta.', rights: 'Todos los derechos reservados.', nav: 'Navegación', lang: 'Idiomas' },
  guidesPage: { h1: 'Guías', d: 'Explicaciones sencillas, sin jerga, para entender la visibilidad en las IA.', read: 'Leer', updated: 'Actualizado el', by: 'Por Jules Tommy Martin', back: 'Todas las guías' },
  about: { title: 'Nosotros · Sorevo', h1: 'Nosotros', lead: 'Sorevo ayuda a las empresas a ser entendidas, y citadas, por los asistentes de IA.', blocks: [
-  { t: 'Quién', d: 'Sorevo lo pone en marcha Jules Tommy Martin, estudiante francés de gestión en Esade (Barcelona), que trabaja en francés, inglés y español. Sorevo (sorevo.eu) es un servicio de visibilidad en las IA para pymes, con sede en Barcelona. Sin relación con SOREVO Environnement, empresa de reciclaje.' },
+  { t: 'Quién', d: 'Sorevo lo pone en marcha Jules Tommy Martin, estudiante francés de gestión en Esade (Barcelona), que trabaja en francés, inglés y español. Sorevo (sorevo.eu) es un servicio de visibilidad en las IA para pymes, en Francia, en España y a distancia. Sin relación con SOREVO Environnement, empresa de reciclaje.' },
   { t: 'Por qué', d: 'Cuando un cliente pregunta a una IA a quién elegir, la respuesta depende de lo que la IA ha podido entender de su empresa. Muchas pymes nunca han comprobado qué dicen estas herramientas de ellas.' },
   { t: 'Cómo trabajamos', d: 'Primero medimos, después actuamos, y volvemos a medir. Escribimos lo que está incluido y lo que no. No fabricamos reseñas ni mensajes falsos.' },
   { t: 'Dónde estamos', d: 'Sorevo está empezando. Acompañamos a nuestros primeros clientes desde noviembre de 2026; sus resultados antes/después se publicarán a principios de 2027.' } ] },
@@ -303,6 +304,8 @@ es: {
    'Anote en una tabla: si le citan, en qué posición, qué fuentes muestra la IA y si la información es correcta. Repita la prueba en una semana: las respuestas se mueven. Es exactamente lo que hace nuestra auditoría, con más profundidad.' ] } }
 }
 };
+
+for (const l of langs) Object.assign(t[l].guides, newGuides[l]);
 
 export const wiz = {
   fr: { step: 'Étape', of: 'sur', next: 'Continuer', back: 'Retour', pick: 'Choisissez une option pour continuer.',
