@@ -238,6 +238,23 @@ const Sec = ({ s }: any) => s;
     }));
     dc.addEventListener('input', () => render(false)); da.addEventListener('input', () => render(false)); render(false);
   }
+  // Free Supabase can be asleep: the first request then fails while the database wakes up, so retry for about 30 s.
+  // The id is created once per submission: if a retry hits a row that was already saved, Supabase answers 409 and nothing is duplicated.
+  const send = async (url: string, key: string, table: string, data: Record<string, unknown>) => {
+    const body = JSON.stringify(crypto.randomUUID ? { id: crypto.randomUUID(), ...data } : data);
+    const waits = [2000, 4000, 8000, 12000];
+    for (let i = 0; ; i++) {
+      let status = 0;
+      const ctl = new AbortController(); const t = window.setTimeout(() => ctl.abort(), 15000);
+      try {
+        const r = await fetch(`${url}/rest/v1/${table}`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: key, Authorization: `Bearer ${key}`, Prefer: 'return=minimal' }, body, signal: ctl.signal });
+        if (r.ok || (r.status === 409 && i > 0)) return;
+        status = r.status;
+      } catch { /* network error or timeout: retry */ } finally { clearTimeout(t); }
+      if ((status && status < 500) || i >= waits.length) throw new Error(String(status));
+      await new Promise(res => setTimeout(res, waits[i]));
+    }
+  };
   const f = document.getElementById('f') as HTMLFormElement | null;
   if (f) {
     const s = f.dataset; const msg = document.getElementById('msg')!;
@@ -294,8 +311,7 @@ const Sec = ({ s }: any) => s;
       const service = [el('need').value, el('sector').value, el('service').value.trim()].filter(Boolean).join(' · ');
       try {
         const body = { name: el('name').value.trim(), email: el('email').value.trim(), company: el('company').value.trim(), website: site || null, service: service || null, lang: s.lang, consent: el('consent').checked };
-        const r = await fetch(`${s.url}/rest/v1/audit_requests`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: s.key!, Authorization: `Bearer ${s.key}`, Prefer: 'return=minimal' }, body: JSON.stringify(body) });
-        if (!r.ok) throw new Error(String(r.status));
+        await send(s.url!, s.key!, 'audit_requests', body);
         msg.textContent = s.ok!; msg.className = 'msg ok'; f.reset(); syncUrl(); show(0, false); msg.focus();
       } catch { msg.textContent = s.err!; msg.className = 'msg err'; }
       btn.disabled = false; btn.textContent = s.submit!;
@@ -314,8 +330,7 @@ const Sec = ({ s }: any) => s;
       btn.disabled = true; btn.textContent = s.sending!; msg.textContent = ''; msg.className = 'msg';
       try {
         const body = { first_name: el('first_name').value.trim(), email: el('email').value.trim(), company: el('company').value.trim() || null, message: el('message').value.trim(), lang: s.lang, consent: el('consent').checked };
-        const r = await fetch(`${s.url}/rest/v1/contact_messages`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: s.key!, Authorization: `Bearer ${s.key}`, Prefer: 'return=minimal' }, body: JSON.stringify(body) });
-        if (!r.ok) throw new Error(String(r.status));
+        await send(s.url!, s.key!, 'contact_messages', body);
         msg.textContent = s.ok!; msg.className = 'msg ok'; cf.reset(); msg.focus();
       } catch { msg.textContent = s.err!; msg.className = 'msg err'; msg.focus(); }
       btn.disabled = false; btn.textContent = s.submit!;
